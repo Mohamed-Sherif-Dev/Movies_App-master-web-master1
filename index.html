@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Movies App</title>
+    <!-- icons -->
+    <link rel="stylesheet" href="css/all.min.css" />
+    <!-- fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,100;0,200;0,300;0,400;0,500;0,700;0,900;1,100;1,200;1,300;1,400;1,600;1,700;1,800;1,900&family=Cairo:wght@200;300;400;500;600;700;800;900;1000&family=Josefin+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600;1,700&family=Montserrat:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Nunito+Sans:ital,opsz,wght@0,6..12,300;0,6..12,400;0,6..12,500;0,6..12,700;0,6..12,800;0,6..12,900;1,6..12,500;1,6..12,600;1,6..12,700;1,6..12,800;1,6..12,900&family=Nunito:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Open+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400;1,500;1,600;1,700;1,800&family=Outfit:wght@300;700&family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Quicksand:wght@300;400;500;600;700&family=Red+Hat+Display:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,300;0,400;0,500;0,700;0,900;1,100;1,400;1,500;1,700;1,900&family=Rubik:ital,wght@0,300;0,400;0,500;0,700;0,800;0,900;1,300;1,500;1,700&family=Tajawal:wght@200;300;400;500;800;900&family=Varela+Round&display=swap"
+      rel="stylesheet"
+    />
+    <!-- tailwindCss -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- stylesheet link -->
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!--Navbar  -->
+    <header class="fixed top-0 left-0 w-full bg-white shadow z-[1000]">
+      <nav
+        class="max-w-7xl mx-auto flex items-center justify-between px-5 md:px-10 lg:px-16 xl:px-24 py-4"
+      >
+        <!-- Logo -->
+        <a
+          href="#home"
+          class="flex items-center gap-2 font-semibold text-xl text-red-600"
+        >
+          <i class="fa-solid fa-film text-[22px]"></i> Movies
+        </a>
+
+        <!-- Menu Button (mobile) -->
+        <button
+          id="menu-btn"
+          class="text-2xl text-red-600 md:hidden focus:outline-none"
+        >
+          <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <ul
+          id="menu"
+          class="hidden flex absolute top-[72px] left-0 w-full bg-white flex-col justify-center items-center gap-6 py-8 md:flex md:static md:w-auto md:flex-row md:gap-10 md:py-0 transition-all duration-300 ease-in-out"
+        >
+          <li>
+            <a
+              href="#home"
+              class="relative font-medium text-gray-700 hover:text-red-600 after:content-[''] after:absolute after:left-0 after:-bottom-1 after:w-0 after:h-[2px] after:bg-red-600 hover:after:w-full after:transition-all after:duration-300"
+              >Home</a
+            >
+          </li>
+          <li>
+            <a
+              href="#movies"
+              class="relative font-medium text-gray-700 hover:text-red-600 after:content-[''] after:absolute after:left-0 after:-bottom-1 after:w-0 after:h-[2px] after:bg-red-600 hover:after:w-full after:transition-all after:duration-300"
+              >Movies</a
+            >
+          </li>
+          <li>
+            <a
+              href="#coming soon"
+              class="relative font-medium text-gray-700 hover:text-red-600 after:content-[''] after:absolute after:left-0 after:-bottom-1 after:w-0 after:h-[2px] after:bg-red-600 hover:after:w-full after:transition-all after:duration-300"
+              >Coming Soon</a
+            >
+          </li>
+          <li>
+            <a
+              href="#newsletter"
+              class="relative font-medium text-gray-700 hover:text-red-600 after:content-[''] after:absolute after:left-0 after:-bottom-1 after:w-0 after:h-[2px] after:bg-red-600 hover:after:w-full after:transition-all after:duration-300"
+              >Newsletter</a
+            >
+          </li>
+        </ul>
+
+        <!-- Sign In Button -->
+        <a
+          href="#"
+          class="hidden md:inline-block bg-red-600 text-white px-5 py-2 rounded-md font-medium hover:bg-[#fa1216] transition-all duration-200"
+        >
+          Sign In
+        </a>
+      </nav>
+    </header>
+    <!-- end navbar -->
+    <!-- Home -->
+    <section
+      id="home"
+      class="relative h-screen bg-cover bg-center flex items-center"
+      style="background-image: url('./img/home3.jpg')"
+    >
+      <!-- Overlay -->
+      <div
+        class="absolute inset-0 bg-gradient-to-r from-black/70 via-black/40 to-transparent"
+      ></div>
+
+      <!-- المحتوى -->
+      <div class="relative max-w-xl px-6 md:px-20 space-y-6 text-white">
+        <span class="block font-medium text-red-500 uppercase tracking-widest"
+          >Marvel Universe</span
+        >
+        <h2 class="text-6xl md:text-6xl font-extrabold leading-tight">
+          Spider-Man<br />
+          Far From Home
+        </h2>
+        <a
+          href="#"
+          class="inline-block bg-red-600 text-white px-6 py-3 rounded-md font-semibold hover:bg-[#fa1216] transition-all duration-300"
+        >
+          Book Now
+        </a>
+        <a
+          href="#"
+          class="inlline-block border border-white text-white px-6 py-3 rounded-md font-semibold hover:text-black transition-all duration-400"
+        >
+          Watch Trailer
+        </a>
+      </div>
+    </section>
+    <!-- Home -->
+    <!-- Movies -->
+    <section id="movies" class="py-12 bg-[#0b0b0b] text-white">
+      <div class="max-w-[1000px] mx-auto px-4">
+        <h2
+          class="font-semibold text-2xl uppercase border-b-2 border-red-600 inline-block mb-8"
+        >
+          Opening this Week
+        </h2>
+
+        <div
+          class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6"
+        >
+          <!-- Box 1 -->
+          <div class="box">
+            <img
+              src="img/m1.jpg"
+              alt="Venom"
+              class="w-full h-[270px] object-cover rounded-md transition-transfrom duration-300 hover:translate-y-2"
+            />
+            <h3 class="mt-2 font-semibold text-red-600">Venom</h3>
+            <span class="text-sm text-gray-400">120min | Action</span>
+          </div>
+
+          <!-- Box 2 -->
+          <div class="box">
+            <img
+              src="img/m2.jpg"
+              alt="Dunkirk"
+              class="w-full h-[270px] object-cover rounded-md transition-transfrom duration-300 hover:translate-y-2"
+            />
+            <h3 class="mt-2 font-semibold text-red-600">Dunkirk</h3>
+            <span class="text-sm text-gray-400">105min | Adventure</span>
+          </div>
+
+          <!-- Box 3 -->
+          <div class="box">
+            <img
+              src="img/m3.jpg"
+              alt="Batman & Superman"
+              class="w-full h-[270px] object-cover rounded-md transition-transfrom duration-300 hover:translate-y-2"
+            />
+            <h3 class="mt-2 font-semibold text-red-600">Batman & Superman</h3>
+            <span class="text-sm text-gray-400">100min | Thriller</span>
+          </div>
+
+          <!-- Box 4 -->
+          <div class="box">
+            <img
+              src="img/m4.jpg"
+              alt="John Wick"
+              class="w-full h-[270px] object-cover rounded-md transition-transfrom duration-300 hover:translate-y-2"
+            />
+            <h3 class="mt-2 font-semibold text-red-600">John Wick</h3>
+            <span class="text-sm text-gray-400">120min | Adventure</span>
+          </div>
+
+          <!-- Box 5 -->
+          <div class="box">
+            <img
+              src="img/m5.jpg"
+              alt="Aquaman"
+              class="w-full h-[270px] object-cover rounded-md transition-transfrom duration-300 hover:translate-y-2"
+            />
+            <h3 class="mt-2 font-semibold text-red-600">Aquaman</h3>
+            <span class="text-sm text-gray-400">130min | Action</span>
+          </div>
+
+          <!-- Box 6 -->
+          <div class="box">
+            <img
+              src="img/m6.jpg"
+              alt="Black Panther"
+              class="w-full h-[270px] object-cover rounded-md transition-transfrom duration-300 hover:translate-y-2"
+            />
+            <h3 class="mt-2 font-semibold text-red-600">Black Panther</h3>
+            <span class="text-sm text-gray-400">90min | Thriller</span>
+          </div>
+
+          <!-- Box 7 -->
+          <div class="box">
+            <img
+              src="img/m7.jpg"
+              alt="Thor"
+              class="w-full h-[270px] object-cover rounded-md transition-transfrom duration-300 hover:translate-y-2"
+            />
+            <h3 class="mt-2 font-semibold text-red-600">Thor</h3>
+            <span class="text-sm text-gray-400">130min | Action</span>
+          </div>
+
+          <!-- Box 8 -->
+          <div class="box">
+            <img
+              src="img/m8.png"
+              alt="Bumblebee"
+              class="w-full h-[270px] object-cover rounded-md transition-transfrom duration-300 hover:translate-y-2"
+            />
+            <h3 class="mt-2 font-semibold text-red-600">Bumblebee</h3>
+            <span class="text-sm text-gray-400">100min | Thriller</span>
+          </div>
+
+          <!-- Box 9 -->
+          <div class="box">
+            <img
+              src="img/m9.jpg"
+              alt="Mortal Engines"
+              class="w-full h-[270px] object-cover rounded-md transition-transfrom duration-300 hover:translate-y-2"
+            />
+            <h3 class="mt-2 font-semibold text-red-600">Mortal Engines</h3>
+            <span class="text-sm text-gray-400">100min | Action</span>
+          </div>
+
+          <!-- Box 10 -->
+          <div class="box">
+            <img
+              src="img/m10.jpg"
+              alt="Underworld: Blood Wars"
+              class="w-full h-[270px] object-cover rounded-md transition-transfrom duration-300 hover:translate-y-2"
+            />
+            <h3 class="mt-2 font-semibold text-red-600">
+              UnderWorld Blood Wars
+            </h3>
+            <span class="text-sm text-gray-400">100min | Action</span>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Coming Soon -->
+    <section id="movies" class="py-12 bg-[#0b0b0b] text-white">
+      <div class="max-w-[1000px] mx-auto px-4">
+        <h2
+          class="font-semibold text-red-600 text-2xl uppercase border-b-2 border-red-600 inline-block mb-8"
+        >
+          Coming Soon
+        </h2>
+
+        <div
+          class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6"
+        >
+          <!-- Box 1 -->
+          <div class="box">
+            <img
+              src="img/coming1.jpg"
+              alt="Venom"
+              class="w-full h-[270px] object-cover rounded-md transition-transfrom duration-300 hover:translate-y-2"
+            />
+            <h3 class="mt-2 font-semibold text-red-600">Joney English</h3>
+            <span class="text-sm text-gray-400">120min | Action</span>
+          </div>
+
+          <!-- Box 2 -->
+          <div class="box">
+            <img
+              src="img/coming2.jpg"
+              alt="Dunkirk"
+              class="w-full h-[270px] object-cover rounded-md transition-transfrom duration-300 hover:translate-y-2"
+            />
+            <h3 class="mt-2 font-semibold text-red-600">WarCrafet</h3>
+            <span class="text-sm text-gray-400">105min | Adventure</span>
+          </div>
+
+          <!-- Box 3 -->
+          <div class="box">
+            <img
+              src="img/coming3.jpg"
+              alt="Batman & Superman"
+              class="w-full h-[270px] object-cover rounded-md transition-transfrom duration-300 hover:translate-y-2"
+            />
+            <h3 class="mt-2 font-semibold text-red-600">Rampage</h3>
+            <span class="text-sm text-gray-400">100min | Thriller</span>
+          </div>
+
+          <!-- Box 4 -->
+          <div class="box">
+            <img
+              src="img/coming4.jpg"
+              alt="John Wick"
+              class="w-full h-[270px] object-cover rounded-md transition-transfrom duration-300 hover:translate-y-2"
+            />
+            <h3 class="mt-2 font-semibold text-red-600">Airon Lady</h3>
+            <span class="text-sm text-gray-400">120min | Adventure</span>
+          </div>
+
+          <!-- Box 5 -->
+          <div class="box">
+            <img
+              src="img/coming5.jpg"
+              alt="Aquaman"
+              class="w-full h-[270px] object-cover rounded-md transition-transfrom duration-300 hover:translate-y-2"
+            />
+            <h3 class="mt-2 font-semibold text-red-600">Justice League</h3>
+            <span class="text-sm text-gray-400">130min | Action</span>
+          </div>
+
+          <!-- Box 6 -->
+          <div class="box">
+            <img
+              src="img/coming6.jpeg"
+              alt="Black Panther"
+              class="w-full h-[270px] object-cover rounded-md transition-transfrom duration-300 hover:translate-y-2"
+            />
+            <h3 class="mt-2 font-semibold text-red-600">Doctor Strange</h3>
+            <span class="text-sm text-gray-400">90min | Thriller</span>
+          </div>
+
+          <!-- Box 7 -->
+          <div class="box">
+            <img
+              src="img/coming7.jpg"
+              alt="Thor"
+              class="w-full h-[270px] object-cover rounded-md transition-transfrom duration-300 hover:translate-y-2"
+            />
+            <h3 class="mt-2 font-semibold text-red-600">Captain Marvel</h3>
+            <span class="text-sm text-gray-400">130min | Action</span>
+          </div>
+
+          <!-- Box 8 -->
+          <div class="box">
+            <img
+              src="img/coming8.jpg"
+              alt="Bumblebee"
+              class="w-full h-[270px] object-cover rounded-md transition-transfrom duration-300 hover:translate-y-2"
+            />
+            <h3 class="mt-2 font-semibold text-red-600">Black Widow</h3>
+            <span class="text-sm text-gray-400">100min | Thriller</span>
+          </div>
+
+          <!-- Box 9 -->
+          <div class="box">
+            <img
+              src="img/coming9.jpg"
+              alt="Mortal Engines"
+              class="w-full h-[270px] object-cover rounded-md transition-transfrom duration-300 hover:translate-y-2"
+            />
+            <h3 class="mt-2 font-semibold text-red-600">Ant Man</h3>
+            <span class="text-sm text-gray-400">100min | Action</span>
+          </div>
+
+          <!-- Box 10 -->
+          <div class="box">
+            <img
+              src="img/coming10.jpg"
+              alt="Underworld: Blood Wars"
+              class="w-full h-[270px] object-cover rounded-md transition-transfrom duration-300 hover:translate-y-2"
+            />
+            <h3 class="mt-2 font-semibold text-red-600">
+              Guardiance Of The Galaxy
+            </h3>
+            <span class="text-sm text-gray-400">100min | Action</span>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Newsletter -->
+
+    <section id="newsletter" class="py-14 bg-gray-900">
+      <div class="max-w-[1000px] mx-auto px-4 text-center text-white">
+        <h2 class="text-3xl md:text-4xl font-bold leading-tight">
+          Subscribe To Get <br class="hidden sm:block" />
+          Newsletter
+        </h2>
+
+        <form class="mt-6 flex flex-col sm:flex-row gap-3 justify-center">
+          <input
+            type="email"
+            placeholder="Enter Email..."
+            class="w-full sm:w-[420px] px-4 py-3 rounded-md bg-white text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-red-500"
+            aria-label="Email address"
+            required
+          />
+          <button
+            type="submit"
+            class="px-6 py-3 rounded-md bg-red-600 text-white font-semibold hover:bg-[#fa1216] transition-colors duration-200"
+          >
+            Subscribe
+          </button>
+        </form>
+      </div>
+    </section>
+    <!-- footer -->
+    <footer class="py-10 bg-gray-950 text-gray-200">
+      <div class="max-w-[1000px] mx-auto px-4 flex flex-col items-center gap-5">
+        <a
+          href="index.html"
+          class="flex items-center gap-2 text-xl font-semibold text-red-500"
+        >
+          <i class="fa-solid fa-film text-[20px]"></i> <span>Movies</span>
+        </a>
+
+        <div class="flex items-center gap-5">
+          <a
+            href="#"
+            class="hover:text-white transition-colors"
+            aria-label="Facebook"
+          >
+            <i class="fa-brands fa-facebook text-xl"></i>
+          </a>
+          <a
+            href="#"
+            class="hover:text-white transition-colors"
+            aria-label="Instagram"
+          >
+            <i class="fa-brands fa-instagram text-xl"></i>
+          </a>
+          <a
+            href="#"
+            class="hover:text-white transition-colors"
+            aria-label="Twitter"
+          >
+            <i class="fa-brands fa-twitter text-xl"></i>
+          </a>
+          <a
+            href="#"
+            class="hover:text-white transition-colors"
+            aria-label="TikTok"
+          >
+            <i class="fa-brands fa-tiktok text-xl"></i>
+          </a>
+        </div>
+
+        <p class="text-xs text-gray-400">© 2025 Movies. All rights reserved.</p>
+      </div>
+    </footer>
+    <!-- footer -->
+    <!-- copyrights -->
+    <div class="flex items-center justify-center mb-4">
+      <p>&#169; <span>Web Masters</span> All Right Reserved.</p>
+    </div>
+    <!-- copyrights -->
+    <script src="js/main.js"></script>
+  </body>
+</html>
